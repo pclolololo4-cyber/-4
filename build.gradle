@@ -1,6 +1,5 @@
 plugins {
     id 'fabric-loom' version '1.8.13'
-    id 'maven-publish'
 }
 
 version = project.mod_version
@@ -11,13 +10,12 @@ base {
 }
 
 repositories {
-    maven { url = 'https://maven.fabricmc.net/' }
     mavenCentral()
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+    mappings loom.layered() {}
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
@@ -31,11 +29,9 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
-    options.encoding = "UTF-8"
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
     withSourcesJar()
 }
+
